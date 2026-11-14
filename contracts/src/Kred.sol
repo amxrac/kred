@@ -59,7 +59,6 @@ contract Kred is IKred, AbstractCallback {
     struct Player {
         Side side;
         bool claimed;
-        uint32 joinOrder;
         uint128 stake;
     }
 
@@ -146,6 +145,15 @@ contract Kred is IKred, AbstractCallback {
     /// Wager was not joined.
     error NotJoined();
 
+    /// Wager not settled.
+    error NotSettled();
+
+    /// Not the winner.
+    error NotWinner();
+
+    /// Already claimed.
+    error AlreadyClaimed();
+
     constructor(IPayable callbackProxy_, address callbackSender_, IERC20 usdc_, Market[] memory markets_)
         payable
         AbstractCallback(callbackProxy_, callbackSender_)
@@ -209,7 +217,7 @@ contract Kred is IKred, AbstractCallback {
             w.totalNo = stake;
         }
 
-        players[wagerId][msg.sender] = Player({side: side, claimed: false, joinOrder: 1, stake: stake});
+        players[wagerId][msg.sender] = Player({side: side, claimed: false, stake: stake});
 
         activeCount[marketId] += 1;
 
@@ -240,7 +248,6 @@ contract Kred is IKred, AbstractCallback {
         w.playerCount += 1;
         p.side = side;
         p.stake = stake;
-        p.joinOrder = w.playerCount;
 
         if (side == Side.Yes) {
             w.totalYes += stake;
@@ -277,6 +284,39 @@ contract Kred is IKred, AbstractCallback {
     }
 
     function finalize(uint256 wagerId) external {
+        _finalize(wagerId);
+    }
+
+    function claim(uint256 wagerId) external returns (uint256 payout) {
+        Wager storage w = wagers[wagerId];
+        Player storage p = players[wagerId][msg.sender];
+
+        if (w.status == Status.Open) {
+            _finalize(wagerId);
+        }
+
+        require(w.status == Status.Settled, NotSettled());
+        require(p.side == w.winner, NotWinner());
+        require(!p.claimed, AlreadyClaimed());
+
+        uint256 pot = uint256(w.totalYes) + w.totalNo;
+
+        uint256 totalWin;
+        if (w.winner == Side.Yes) {
+            totalWin = w.totalYes;
+        } else {
+            totalWin = w.totalNo;
+        }
+
+        payout = (uint256(p.stake) * pot) / totalWin;
+        p.claimed = true;
+
+        usdc.safeTransfer(msg.sender, payout);
+
+        emit Claimed(wagerId, msg.sender, payout);
+    }
+
+    function _finalize(uint256 wagerId) internal {
         Wager storage w = wagers[wagerId];
         require(w.status == Status.Open, NotOpen());
         // forge-lint: disable-next-line(block-timestamp)
