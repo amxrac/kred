@@ -120,7 +120,22 @@ contract Kred is IKred, AbstractCallback {
     error BeforeDeadline();
 
     /// Stake must be greater than zero.
-    error InvalidStake();
+    error ZeroStake();
+
+    /// Lock time in the past.
+    error AfterLock();
+
+    /// Already joined wager.
+    error AlreadyJoined();
+
+    /// Seat taken by another player.
+    error SeatTaken();
+
+    /// Player not invited.
+    error NotInvited();
+
+    /// Stake must match creator stake.
+    error StakeMismatch();
 
     constructor(IPayable callbackProxy_, address callbackSender_, IERC20 usdc_, Market[] memory markets_)
         payable
@@ -153,7 +168,7 @@ contract Kred is IKred, AbstractCallback {
         require(activeCount[marketId] < MAX_ACTIVE_PER_MARKET, MarketFull());
         require(target > 0, InvalidTarget());
         require(side != Side.None, InvalidSide());
-        require(stake > 0, InvalidStake());
+        require(stake > 0, ZeroStake());
 
         if (mode == Mode.Group) {
             require(invitee == address(0), InvalidInvitee());
@@ -191,6 +206,41 @@ contract Kred is IKred, AbstractCallback {
 
         usdc.safeTransferFrom(msg.sender, address(this), stake);
         emit WagerCreated(wagerId, marketId, direction, target, lockTs, deadline);
+        emit Joined(wagerId, msg.sender, side, stake);
+    }
+
+    function join(uint256 wagerId, Side side, uint128 stake) external {
+        Wager storage w = wagers[wagerId];
+        Player storage p = players[wagerId][msg.sender];
+
+        require(w.status == Status.Open, NotOpen());
+        require(block.timestamp < w.lockTs, AfterLock());
+        require(p.side == Side.None, AlreadyJoined());
+        require(stake > 0, ZeroStake());
+        require(side != Side.None, InvalidSide());
+
+        if (w.mode == Mode.OneVOne) {
+            require(w.playerCount == 1, SeatTaken());
+            require(w.invitee == address(0) || w.invitee == msg.sender, NotInvited());
+
+            Player storage creator = players[wagerId][w.creator];
+            require(side != creator.side, InvalidSide());
+            require(stake == creator.stake, StakeMismatch());
+        }
+
+        w.playerCount += 1;
+        p.side = side;
+        p.stake = stake;
+        p.joinOrder = w.playerCount;
+
+        if (side == Side.Yes) {
+            w.totalYes += stake;
+        } else {
+            w.totalNo += stake;
+        }
+
+        usdc.safeTransferFrom(msg.sender, address(this), stake);
+
         emit Joined(wagerId, msg.sender, side, stake);
     }
 
