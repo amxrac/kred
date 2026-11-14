@@ -137,6 +137,15 @@ contract Kred is IKred, AbstractCallback {
     /// Stake must match creator stake.
     error StakeMismatch();
 
+    /// Player side must be opposite creator side.
+    error WrongSide();
+
+    /// Wager must be a group wager.
+    error NotGroup();
+
+    /// Wager was not joined.
+    error NotJoined();
+
     constructor(IPayable callbackProxy_, address callbackSender_, IERC20 usdc_, Market[] memory markets_)
         payable
         AbstractCallback(callbackProxy_, callbackSender_)
@@ -224,7 +233,7 @@ contract Kred is IKred, AbstractCallback {
             require(w.invitee == address(0) || w.invitee == msg.sender, NotInvited());
 
             Player storage creator = players[wagerId][w.creator];
-            require(side != creator.side, InvalidSide());
+            require(side != creator.side, WrongSide());
             require(stake == creator.stake, StakeMismatch());
         }
 
@@ -242,6 +251,29 @@ contract Kred is IKred, AbstractCallback {
         usdc.safeTransferFrom(msg.sender, address(this), stake);
 
         emit Joined(wagerId, msg.sender, side, stake);
+    }
+
+    function increaseStake(uint256 wagerId, uint128 amount) external {
+        Wager storage w = wagers[wagerId];
+        Player storage p = players[wagerId][msg.sender];
+
+        require(w.status == Status.Open, NotOpen());
+        // forge-lint: disable-next-line(block-timestamp)
+        require(block.timestamp < w.lockTs, AfterLock());
+        require(w.mode == Mode.Group, NotGroup());
+        require(p.side != Side.None, NotJoined());
+        require(amount > 0, ZeroStake());
+
+        p.stake += amount;
+        if (p.side == Side.Yes) {
+            w.totalYes += amount;
+        } else {
+            w.totalNo += amount;
+        }
+
+        usdc.safeTransferFrom(msg.sender, address(this), amount);
+
+        emit StakeIncreased(wagerId, msg.sender, amount);
     }
 
     function finalize(uint256 wagerId) external {
