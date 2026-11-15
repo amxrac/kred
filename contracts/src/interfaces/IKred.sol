@@ -16,5 +16,8 @@ interface IKred {
         uint40 deadline
     );
 
+    /// Address cannot be zero.
+    error ZeroAddress();
+
     function settleYes(address reactive, uint256[] calldata wagerIds, uint256 triggerBlock) external;
 }

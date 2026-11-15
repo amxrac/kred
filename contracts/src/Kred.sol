@@ -13,7 +13,6 @@ contract Kred is IKred, AbstractCallback {
         None,
         Open,
         Settled,
-        Cancelled,
         Refundable
     }
 
@@ -91,9 +90,6 @@ contract Kred is IKred, AbstractCallback {
     /// Target must be greater than zero.
     error InvalidTarget();
 
-    /// Address cannot be zero.
-    error ZeroAddress();
-
     /// Markets cannot be zero.
     error NoMarkets();
 
@@ -166,7 +162,7 @@ contract Kred is IKred, AbstractCallback {
         usdc = usdc_;
 
         for (uint256 i; i < markets_.length; ++i) {
-            require(markets_[i].source != address(0), ZeroAddress());
+            require(markets_[i].source != address(0), IKred.ZeroAddress());
             uint32 id = uint32(i + 1);
             markets[id] = markets_[i];
             emit MarketListed(id, markets_[i].sourceType, markets_[i].source, markets_[i].label);
