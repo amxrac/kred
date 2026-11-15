@@ -339,6 +339,41 @@ contract Kred is IKred, AbstractCallback {
         emit Refunded(wagerId, msg.sender, amount);
     }
 
+    function settleYes(address reactive, uint256[] calldata wagerIds, uint256 triggerBlock)
+        external
+        onlyServiceProvider
+        onlyCallbackSender(reactive)
+    {
+        for (uint256 i; i < wagerIds.length; ++i) {
+            uint256 wagerId = wagerIds[i];
+            Wager storage w = wagers[wagerId];
+
+            if (w.status != Status.Open) {
+                continue;
+            }
+
+            // forge-lint: disable-next-line(block-timestamp)
+            if (block.timestamp < w.lockTs) {
+                continue;
+            }
+
+            // forge-lint: disable-next-line(block-timestamp)
+            if (block.timestamp >= w.deadline) {
+                continue;
+            }
+
+            if (w.totalYes == 0 || w.totalNo == 0) {
+                continue;
+            }
+
+            w.winner = Side.Yes;
+            w.status = Status.Settled;
+            activeCount[w.marketId] -= 1;
+
+            emit Settled(wagerId, triggerBlock, block.number);
+        }
+    }
+
     function _finalize(uint256 wagerId) internal {
         Wager storage w = wagers[wagerId];
         require(w.status == Status.Open, NotOpen());

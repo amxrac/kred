@@ -15,4 +15,6 @@ interface IKred {
         uint40 lockTs,
         uint40 deadline
     );
+
+    function settleYes(address reactive, uint256[] calldata wagerIds, uint256 triggerBlock) external;
 }
