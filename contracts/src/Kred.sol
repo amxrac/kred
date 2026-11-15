@@ -154,6 +154,9 @@ contract Kred is IKred, AbstractCallback {
     /// Already claimed.
     error AlreadyClaimed();
 
+    /// Not Refundable.
+    error NotRefundable();
+
     constructor(IPayable callbackProxy_, address callbackSender_, IERC20 usdc_, Market[] memory markets_)
         payable
         AbstractCallback(callbackProxy_, callbackSender_)
@@ -314,6 +317,26 @@ contract Kred is IKred, AbstractCallback {
         usdc.safeTransfer(msg.sender, payout);
 
         emit Claimed(wagerId, msg.sender, payout);
+    }
+
+    function refund(uint256 wagerId) external returns (uint256 amount) {
+        Wager storage w = wagers[wagerId];
+        Player storage p = players[wagerId][msg.sender];
+
+        if (w.status == Status.Open) {
+            _finalize(wagerId);
+        }
+
+        require(w.status == Status.Refundable, NotRefundable());
+        require(p.side != Side.None, NotJoined());
+        require(!p.claimed, AlreadyClaimed());
+
+        amount = p.stake;
+        p.claimed = true;
+
+        usdc.safeTransfer(msg.sender, amount);
+
+        emit Refunded(wagerId, msg.sender, amount);
     }
 
     function _finalize(uint256 wagerId) internal {
