@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.27;
+
 import {IKred} from "./interfaces/IKred.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -22,6 +23,7 @@ contract Kred is IKred, AbstractCallback {
     }
 
     enum Duration {
+        TenMinutes,
         OneDay,
         ThreeDays,
         SevenDays
@@ -391,6 +393,7 @@ contract Kred is IKred, AbstractCallback {
     }
 
     function _durationSeconds(Duration d) internal pure returns (uint40) {
+        if (d == Duration.TenMinutes) return 10 minutes;
         if (d == Duration.OneDay) return 1 days;
         if (d == Duration.ThreeDays) return 3 days;
         return 7 days;
