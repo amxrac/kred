@@ -164,6 +164,7 @@ contract Kred is IKred, AbstractCallback {
         usdc = usdc_;
 
         for (uint256 i; i < markets_.length; ++i) {
+            // forge-lint: disable-next-line(require-revert-in-loop)
             require(markets_[i].source != address(0), IKred.ZeroAddress());
             uint32 id = uint32(i + 1);
             markets[id] = markets_[i];
