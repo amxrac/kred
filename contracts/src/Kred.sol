@@ -71,6 +71,7 @@ contract Kred is IKred, AbstractCallback {
 
     uint256 public constant JOIN_WINDOW = 1 hours;
     uint16 public constant MAX_ACTIVE_PER_MARKET = 20;
+    uint32 public constant MIN_STAKE = 1e6;
     IERC20 public immutable usdc;
 
     uint256 public nextWagerId;
@@ -116,8 +117,8 @@ contract Kred is IKred, AbstractCallback {
     /// Deadline in the future.
     error BeforeDeadline();
 
-    /// Stake must be greater than zero.
-    error ZeroStake();
+    /// Stake must be greater than or equal to 1 USDC.
+    error StakeTooLow();
 
     /// Lock time in the past.
     error AfterLock();
@@ -187,7 +188,7 @@ contract Kred is IKred, AbstractCallback {
         require(activeCount[marketId] < MAX_ACTIVE_PER_MARKET, MarketFull());
         require(target > 0, InvalidTarget());
         require(side != Side.None, InvalidSide());
-        require(stake > 0, ZeroStake());
+        require(stake >= MIN_STAKE, StakeTooLow());
 
         if (mode == Mode.Group) {
             require(invitee == address(0), InvalidInvitee());
@@ -235,7 +236,7 @@ contract Kred is IKred, AbstractCallback {
         require(w.status == Status.Open, NotOpen());
         require(block.timestamp < w.lockTs, AfterLock());
         require(p.side == Side.None, AlreadyJoined());
-        require(stake > 0, ZeroStake());
+        require(stake >= MIN_STAKE, StakeTooLow());
         require(side != Side.None, InvalidSide());
 
         if (w.mode == Mode.OneVOne) {
@@ -271,7 +272,7 @@ contract Kred is IKred, AbstractCallback {
         require(block.timestamp < w.lockTs, AfterLock());
         require(w.mode == Mode.Group, NotGroup());
         require(p.side != Side.None, NotJoined());
-        require(amount > 0, ZeroStake());
+        require(amount >= MIN_STAKE, StakeTooLow());
 
         p.stake += amount;
         if (p.side == Side.Yes) {
