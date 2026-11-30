@@ -9,3 +9,4 @@ remappings = ["@reactive/=lib/reactive-lib-omni/"]
 runs = 256
 depth = 128
 fail_on_revert = false
+fs_permissions = [{ access = "write", path = "./deployments" }]
