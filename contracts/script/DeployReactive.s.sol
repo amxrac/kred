@@ -6,7 +6,7 @@ import {VmSafe} from "forge-std/Vm.sol";
 import {KredReactive} from "../src/KredReactive.sol";
 
 contract DeployReactive is Script {
-    uint256 internal constant LASNA = 5318007;
+    uint256 internal constant LASNA_CHAIN_ID = 5318007;
     string internal constant PATH = "deployments/testnet.json";
 
     uint256 internal constant HOLD_SECONDS = 60;
@@ -15,7 +15,7 @@ contract DeployReactive is Script {
     uint64 internal constant CALLBACK_GAS_LIMIT = 1_000_000;
 
     function run() external {
-        require(block.chainid == LASNA, "wrong chain");
+        require(block.chainid == LASNA_CHAIN_ID, "wrong chain");
         string memory json = vm.readFile(PATH);
 
         bool persist = vm.isContext(VmSafe.ForgeContext.ScriptBroadcast);

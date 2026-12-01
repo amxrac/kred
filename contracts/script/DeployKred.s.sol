@@ -34,8 +34,13 @@ contract DeployKred is Script {
         Kred.Market[] memory markets = _readMarkets(json);
 
         uint256 fund = vm.envOr("FUND_KRED", uint256(0.05 ether));
+        uint256 gasBuffer = vm.envOr("GAS_BUFFER", uint256(0.01 ether));
 
         vm.startBroadcast();
+
+        (, address deployer,) = vm.readCallers();
+        require(deployer.balance >= fund + gasBuffer, "deployer ETH < FUND_KRED + GAS_BUFFER");
+
         Kred kred = new Kred(IPayable(payable(CALLBACK_PROXY)), reactive, IERC20(usdc), markets);
         if (fund > 0) ICallbackProxy(CALLBACK_PROXY).depositTo{value: fund}(address(kred));
         vm.stopBroadcast();
