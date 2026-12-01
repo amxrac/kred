@@ -10,3 +10,7 @@ runs = 256
 depth = 128
 fail_on_revert = false
 fs_permissions = [{ access = "write", path = "./deployments" }]
+
+[rpc_endpoints]
+base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
+lasna = "${LASNA_RPC_URL}"
