@@ -84,11 +84,11 @@ contract DeploySources is Script {
 
         if (persist) _write(address(usdc), address(demo), address(feed), pair, assetIsToken0);
 
-        console2.log("USDC ", address(usdc));
-        console2.log("DEMO ", address(demo));
-        console2.log("Feed ", address(feed));
-        console2.log("Pair ", pair);
-        console2.log("assetIsToken0", assetIsToken0);
+        console2.log("USDC: ", address(usdc));
+        console2.log("DEMO: ", address(demo));
+        console2.log("Feed: ", address(feed));
+        console2.log("Pair: ", pair);
+        console2.log("assetIsToken0:", assetIsToken0);
     }
 
     function _write(address usdc, address demo, address feed, address pair, bool assetIsToken0) internal {
