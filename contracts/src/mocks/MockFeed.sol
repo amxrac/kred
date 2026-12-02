@@ -13,7 +13,11 @@ contract MockFeed is Ownable {
     string public description;
     uint256 public constant version = 1;
 
+    uint256 public constant COOLDOWN = 30 seconds;
+
     uint80 public latestRound;
+    uint256 public lastUpdate;
+
     mapping(uint80 => Round) private rounds;
 
     event AnswerUpdated(int256 indexed current, uint256 indexed roundId, uint256 updatedAt);
@@ -24,13 +28,21 @@ contract MockFeed is Ownable {
     /// No data.
     error NoData();
 
+    /// Cooldown still running. Non-owners can update again at `readyAt`.
+    error CooldownActive(uint256 readyAt);
+
     constructor(uint8 decimals_, string memory description_, int256 initialAnswer) Ownable(msg.sender) {
         decimals = decimals_;
         description = description_;
         if (initialAnswer != 0) _setPrice(initialAnswer);
     }
 
-    function setPrice(int256 newAnswer) external onlyOwner {
+    function setPrice(int256 newAnswer) external {
+        if (msg.sender != owner()) {
+            uint256 readyAt = lastUpdate + COOLDOWN;
+            // forge-lint: disable-next-line(block-timestamp)
+            require(block.timestamp >= readyAt, CooldownActive(readyAt));
+        }
         _setPrice(newAnswer);
     }
 
@@ -56,6 +68,7 @@ contract MockFeed is Ownable {
         require(newAnswer > 0, InvalidPrice());
         uint80 id = ++latestRound;
         rounds[id] = Round(newAnswer, block.timestamp);
+        lastUpdate = block.timestamp;
         emit AnswerUpdated(newAnswer, id, block.timestamp);
     }
 }

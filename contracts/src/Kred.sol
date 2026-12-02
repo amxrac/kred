@@ -69,7 +69,7 @@ contract Kred is IKred, AbstractCallback {
         string label;
     }
 
-    uint256 public constant JOIN_WINDOW = 1 hours;
+    uint256 public constant JOIN_WINDOW = 30 minutes;
     uint16 public constant MAX_ACTIVE_PER_MARKET = 20;
     uint32 public constant MIN_STAKE = 1e6;
     IERC20 public immutable usdc;

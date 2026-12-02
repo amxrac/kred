@@ -4,12 +4,12 @@ out = "out"
 libs = ["lib"]
 
 remappings = ["@reactive/=lib/reactive-lib-omni/"]
+fs_permissions = [{ access = "write", path = "./deployments" }]
 
 [invariant]
 runs = 256
 depth = 128
 fail_on_revert = false
-fs_permissions = [{ access = "write", path = "./deployments" }]
 
 [rpc_endpoints]
 base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
