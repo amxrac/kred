@@ -6,5 +6,7 @@ contracts/node_modules
 !/broadcast
 contracts/broadcast/*/31337/
 contracts/broadcast/**/dry-run/
+contracts/broadcast/
 
 .env
+smoke-*.log

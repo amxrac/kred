@@ -4,7 +4,7 @@ out = "out"
 libs = ["lib"]
 
 remappings = ["@reactive/=lib/reactive-lib-omni/"]
-fs_permissions = [{ access = "write", path = "./deployments" }]
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
 
 [invariant]
 runs = 256

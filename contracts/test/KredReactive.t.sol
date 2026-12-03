@@ -295,7 +295,7 @@ contract KredReactiveTest is ReactiveHarness {
     }
 
     function test_Pool_PriceAssetIsToken0() public {
-        _sync(100e18, 200_000e6); // 100 DEMO, 200,000 USDC
+        _sync(100e18, 200_000e6);
         assertEq(_lastPrice(POOL_M), 2000e18);
     }
 
@@ -316,7 +316,7 @@ contract KredReactiveTest is ReactiveHarness {
 
     function test_Crossing_IsStrict() public {
         _above(1);
-        _answer(2100e8); // equal to target
+        _answer(2100e8);
         assertEq(_since(1), 0);
 
         _created(2, FEED_M, IKred.Direction.Below, TARGET);
@@ -385,7 +385,7 @@ contract KredReactiveTest is ReactiveHarness {
 
     function test_Hold_CrossBeforeLockCountsFromLock() public {
         _above(1);
-        _answer(2200e8); // crossed before lock
+        _answer(2200e8);
         vm.warp(lockTs + HOLD - 1);
         _tick();
         assertEq(sys.requestCount(), 0);
@@ -538,7 +538,7 @@ contract KredReactiveTest is ReactiveHarness {
         _above(3);
         _settled(1);
         assertEq(reactive.activeCount(), 2);
-        assertEq(reactive.activeIds(0), 3); // last moved into the freed slot
+        assertEq(reactive.activeIds(0), 3);
         assertEq(reactive.activeIds(1), 2);
     }
 
@@ -560,7 +560,7 @@ contract KredReactiveTest is ReactiveHarness {
     }
 
     function test_Ignores_WrongTopicFromKnownSource() public {
-        _direct(_rec(feed, reactive.SYNC(), 0, 0, abi.encode(uint112(1), uint112(1)), 1)); // Sync from the feed
+        _direct(_rec(feed, reactive.SYNC(), 0, 0, abi.encode(uint112(1), uint112(1)), 1));
         _direct(_rec(kred, uint256(keccak256("Other(uint256)")), 1, 0, "", 2));
         assertEq(_lastPrice(FEED_M), 0);
         assertEq(reactive.activeCount(), 0);
@@ -587,7 +587,7 @@ contract KredReactiveTest is ReactiveHarness {
         MockFeed f = new MockFeed(8, "DEMO / USD", 0);
         MockPair p = new MockPair(makeAddr("demo"), makeAddr("usdc"));
         KredReactive r = _deploy(address(f), address(p), true);
-        vm.getRecordedLogs(); // clear setup logs
+        vm.getRecordedLogs();
 
         f.setPrice(2000e8);
         p.setReserves(100e18, 250_000e6);
