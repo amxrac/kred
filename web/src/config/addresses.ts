@@ -1,0 +1,31 @@
+export const addresses = {
+  baseChainId: 84532,
+  router: "0x1689E7B1F10000AE47eBfE339a4f69dECd19F602",
+  factory: "0x7Ae58f10f7849cA6F5fB71b7f45CB416c9204b1e",
+  usdc: "0x11692dD6cb028d41DBF5bd7a7E2Aff92023Bf20c",
+  demo: "0x797Eb8bcCf112663e3D21F870A1d7aE34cAB7284",
+  feed: "0x64A330d5553878f742eDd273fC6BA49E25F0bCcf",
+  pair: "0x33E0ec12843c2026bE494fbAfA788872630fC0d6",
+  markets: [
+    {
+      kind: 0,
+      source: "0x64A330d5553878f742eDd273fC6BA49E25F0bCcf",
+      feedDecimals: 8,
+      assetIsToken0: false,
+      assetDecimals: 0,
+      quoteDecimals: 0,
+      label: "DEMO / USD feed",
+    },
+    {
+      kind: 1,
+      source: "0x33E0ec12843c2026bE494fbAfA788872630fC0d6",
+      feedDecimals: 0,
+      assetIsToken0: false,
+      assetDecimals: 18,
+      quoteDecimals: 6,
+      label: "DEMO / USDC pool",
+    },
+  ],
+  reactive: "0x35199F2Db3806fA933cF7eA753BaeF7Eb8fdfb37",
+  kred: "0x319049F16ad5A785F6738cA767E5a073776cE13c",
+} as const;
