@@ -4,6 +4,7 @@ import {
   UserRejectedRequestError,
   toFunctionSelector,
   WaitForTransactionReceiptTimeoutError,
+  UnauthorizedProviderError,
 } from "viem";
 
 const CONTRACT_ERRORS: Record<string, string> = {
@@ -46,7 +47,15 @@ export function errorMessage(error: unknown): string {
     return "No EVM browser wallet found. Use MetaMask on Chrome.";
   }
 
+  if (error instanceof TypeError && error.message.includes("getChainId")) {
+    return "Wallet connection went stale. Disconnect and reconnect your wallet.";
+  }
+
   if (error instanceof BaseError) {
+    if (error.walk((e) => e instanceof UnauthorizedProviderError)) {
+      return "Your wallet hasn't authorized this site. Reconnect your wallet and try again.";
+    }
+
     if (error.walk((e) => e instanceof UserRejectedRequestError)) {
       return "You rejected the request in your wallet.";
     }

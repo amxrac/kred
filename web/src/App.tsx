@@ -6,6 +6,7 @@ import { Header } from "./components/Header";
 import { NetworkBanner, useWrongNetwork } from "./components/NetworkBanner";
 import { TabBar } from "./components/TabBar";
 import { Explore } from "./pages/Explore";
+import { Create } from "./pages/Create";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -37,7 +38,7 @@ export default function App() {
       <main className={wrongNetwork ? "app-main is-blocked" : "app-main"}>
         <Routes>
           <Route path="/" element={<Explore />} />
-          <Route path="/create" element={<Placeholder title="Create" />} />
+          <Route path="/create" element={<Create />} />
           <Route path="/wager/:id" element={<WagerPlaceholder />} />
           <Route path="/me" element={<Placeholder title="My wagers" />} />
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -16,7 +16,7 @@ import { useToast } from "../hooks/useToast";
 import { errorMessage } from "../lib/errors";
 import { formatUsdc, shortAddress } from "../lib/format";
 
-export function WalletButton() {
+export function WalletButton({ block = false }: { block?: boolean }) {
   const { address, isConnected } = useConnection();
   const connectors = useConnectors();
   const connect = useConnect();
@@ -61,9 +61,9 @@ export function WalletButton() {
   if (!isConnected || !address) {
     const single = shown.length === 1;
     return (
-      <div className="pop" ref={ref}>
+      <div className={block ? "pop wide" : "pop"} ref={ref}>
         <button
-          className="b sm"
+          className={block ? "b lg wide" : "b sm"}
           disabled={connect.isPending}
           aria-haspopup={single ? undefined : "menu"}
           aria-expanded={single ? undefined : open}
@@ -72,7 +72,7 @@ export function WalletButton() {
           {connect.isPending ? "Connecting…" : "Connect wallet"}
         </button>
         {open && (
-          <div className="menu" role="menu">
+          <div className={block ? "menu left" : "menu"} role="menu">
             {shown.map((c) => (
               <button
                 key={c.uid}

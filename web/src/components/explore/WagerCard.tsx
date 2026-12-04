@@ -11,11 +11,8 @@ import {
   DIRECTION,
   DURATION_LABEL,
   MODE,
-  distancePct,
   heldSeconds,
   isBeyond,
-  payoutMultiple,
-  signedPct,
   type HoldInfo,
   type Wager,
 } from "../../lib/status";
@@ -48,7 +45,7 @@ function HoldLine({ up, held, beyond }: { up: boolean; held?: number; beyond: bo
     );
   }
   if (beyond) return <p className="muted-line">Beyond target. Hold starting…</p>;
-  return <p className="muted-line">Not {word} target. No wins at deadline.</p>;
+  return <p className="muted-line">Not {word} target yet. If it stays this way, No wins at the deadline.</p>;
 }
 
 export function WagerCard({ wager: w, phase, market, now, hold }: Props) {
@@ -67,7 +64,6 @@ export function WagerCard({ wager: w, phase, market, now, hold }: Props) {
   const otherSide = creatorOnYes ? "no" : "yes";
 
   const yesPct = pot > 0n ? Number((w.totalYes * 10_000n) / pot) / 100 : 50;
-  const missing = w.totalYes === 0n ? "Yes" : w.totalNo === 0n ? "No" : null;
   const held = live ? heldSeconds(hold, w.lockTs, now) : undefined;
 
   let actions;
@@ -111,36 +107,20 @@ export function WagerCard({ wager: w, phase, market, now, hold }: Props) {
             LIVE
           </span>
         ) : (
-          <span className="pill">JOINING</span>
+          <span className="pill">OPEN</span>
         )}
       </div>
 
-      <p className="card-title">
-        <span className="m">{market ? market.label.replace(/ /g, "") : `Market ${w.marketId}`}</span>{" "}
-        {word} <span className="m">${formatPrice(w.target)}</span>{" "}
-        {market && <span className="soft">· Demo {market.kind}</span>}
-      </p>
-
       <div>
-        <div className="lbl soft">WILL IT HOLD {word.toUpperCase()}</div>
+        <div className="lbl soft">
+          {market ? market.label.replace(/ /g, "") : `MARKET ${w.marketId}`} · WILL IT HOLD {word.toUpperCase()}
+        </div>
         <div className="q-target">
           <i className={`ti ti-trending-${up ? "up" : "down"}`} aria-hidden="true" />
           <span className="m">{formatPrice(w.target)}</span>
         </div>
         <p className="q-now">
           Now <span className="m b7">{price !== undefined ? formatPrice(price) : "…"}</span>
-          {price !== undefined && (
-            <>
-              {" · "}
-              {beyond ? (
-                <b>beyond target</b>
-              ) : (
-                <>
-                  needs <span className="m b7">{signedPct(distancePct(price, w.target))}</span>
-                </>
-              )}
-            </>
-          )}
         </p>
       </div>
 
@@ -176,20 +156,12 @@ export function WagerCard({ wager: w, phase, market, now, hold }: Props) {
           </div>
           <div className="totals-row">
             <span>
-              <b>Yes</b> <span className="m">{formatUsdcShort(w.totalYes)}</span> ·{" "}
-              <span className="m">{payoutMultiple(pot, w.totalYes)}</span>
+              <b>Yes</b> <span className="m">{formatUsdcShort(w.totalYes)}</span> USDC
             </span>
             <span>
-              <span className="m">{formatUsdcShort(w.totalNo)}</span> <b>No</b> ·{" "}
-              <span className="m">{payoutMultiple(pot, w.totalNo)}</span>
+              <span className="m">{formatUsdcShort(w.totalNo)}</span> USDC <b>No</b>
             </span>
           </div>
-          {missing && !live && (
-            <div className="note">
-              <i className="ti ti-alert-circle" aria-hidden="true" />
-              <span>No {missing} side yet. Refundable if none join.</span>
-            </div>
-          )}
         </div>
       )}
 

@@ -19,7 +19,7 @@ function Segmented<T extends string>({
   return (
     <div className="seg-wrap">
       <span className="lbl">{label}</span>
-      <div className="seg" role="radiogroup" aria-label={`Filter by ${label.toLowerCase()}`}>
+      <div className="seg" role="group" aria-label={`Filter by ${label.toLowerCase()}`}>
         {options.map(([v, text]) => {
           const on = value === v;
           const n = counts?.[v];
@@ -28,8 +28,7 @@ function Segmented<T extends string>({
               key={v}
               type="button"
               className={on ? "sg on" : "sg"}
-              role="radio"
-              aria-checked={on}
+              aria-pressed={on}
               onClick={() => onChange(v)}
             >
               {text}
