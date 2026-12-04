@@ -14,3 +14,5 @@ export const HOLD_SECONDS = 60;
 export const JOIN_WINDOW_SECONDS = 1800;
 export const MIN_STAKE = 1_000_000n;
 export const DURATION_SECONDS = [600, 86400, 259200, 604800];
+export const RETRY_AFTER_SECONDS = 120;
+export const MAX_ATTEMPTS = 2;

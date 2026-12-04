@@ -15,3 +15,10 @@ export function formatDuration(seconds: number): string {
     [d && `${d}d`, h && `${h}h`, m && `${m}m`].filter(Boolean).join(" ") || "0m"
   );
 }
+
+export function formatRelative(target: number, now: number): string {
+  const diff = target - now;
+  const s = Math.abs(diff);
+  const text = s < 60 ? `${Math.floor(s)}s` : formatDuration(s);
+  return diff >= 0 ? `in ${text}` : `${text} ago`;
+}

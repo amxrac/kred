@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes, useParams } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 import { ArtDefs } from "./components/Art";
 import { Footer } from "./components/Footer";
 import { GasNotice } from "./components/GasNotice";
@@ -7,6 +7,7 @@ import { NetworkBanner, useWrongNetwork } from "./components/NetworkBanner";
 import { TabBar } from "./components/TabBar";
 import { Explore } from "./pages/Explore";
 import { Create } from "./pages/Create";
+import { Wager } from "./pages/Wager";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -16,14 +17,6 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-function WagerPlaceholder() {
-  const { id } = useParams();
-  return (
-    <div className="wrap">
-      <h1>Wager {id}</h1>
-    </div>
-  );
-}
 
 export default function App() {
   const wrongNetwork = useWrongNetwork();
@@ -39,7 +32,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Explore />} />
           <Route path="/create" element={<Create />} />
-          <Route path="/wager/:id" element={<WagerPlaceholder />} />
+          <Route path="/wager/:id" element={<Wager />} />
           <Route path="/me" element={<Placeholder title="My wagers" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

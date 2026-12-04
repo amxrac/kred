@@ -1164,3 +1164,274 @@ h3 {
     font-size: 34px;
   }
 }
+
+.back {
+  opacity: 1;
+  min-height: 32px;
+  font-size: 13px;
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.w-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.w-pills {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.w-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  line-height: 1;
+}
+.w-title .m {
+  font-weight: 700;
+}
+.w-sub {
+  font-size: 13px;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+.w-clock {
+  text-align: right;
+}
+.w-clock-lbl {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.w-clock-val {
+  font-size: 22px;
+  font-weight: 700;
+}
+.lay2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.col.side {
+  gap: 18px;
+}
+.card.flat {
+  box-shadow: none;
+}
+.card.tight {
+  gap: 10px;
+}
+.price-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.big-price {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+.vs {
+  text-align: right;
+}
+.vs-pct {
+  font-size: 18px;
+  font-weight: 700;
+}
+.vs-word {
+  font-size: 12px;
+  font-weight: 800;
+}
+.chart-empty {
+  font-size: 13px;
+  opacity: 0.7;
+  padding: 24px 0;
+  text-align: center;
+}
+.hold-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.hold-head .m {
+  font-size: 15px;
+}
+.bar.thick {
+  height: 18px;
+}
+.hold-text {
+  font-size: 13px;
+}
+.dot.done {
+  background: var(--fg);
+  color: var(--bg);
+}
+.dot.now {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 5px var(--fg);
+}
+.dot.skip {
+  border-style: dashed;
+}
+.dot i {
+  font-size: 14px;
+}
+.rail.done {
+  opacity: 1;
+}
+.tl-body.future {
+  opacity: 0.55;
+}
+.tl-name {
+  font-size: 14px;
+  font-weight: 800;
+}
+.tl-sub {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.cb {
+  margin-top: 8px;
+  border: 1.5px dashed var(--fg);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+.cb > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cb-strong {
+  font-weight: 800;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.spin.sm {
+  width: 11px;
+  height: 11px;
+  border-width: 2px;
+}
+.notice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  border: 2px solid var(--fg);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.notice i {
+  font-size: 18px;
+  flex: none;
+}
+.notice i.pink {
+  color: var(--pink);
+}
+.txt {
+  font-size: 14px;
+}
+.pos-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.pos-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.pos-row.sm {
+  font-size: 13px;
+}
+.pill.side-yes {
+  background: var(--pink);
+  color: var(--cream);
+}
+.pill.side-no {
+  background: var(--yel);
+  color: var(--ink);
+}
+.paid {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 800;
+}
+.paid i {
+  font-size: 18px;
+}
+.result-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+}
+.sub-section {
+  border-top: 2px dashed var(--fg);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 7px 0;
+  border-top: 1.5px dashed var(--fg);
+  margin-top: 4px;
+}
+.row-side {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.side-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--fg);
+}
+.side-dot.yes {
+  background: var(--pink);
+}
+.side-dot.no {
+  background: var(--yel);
+}
+.b8 {
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .lay2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .w-title {
+    font-size: 24px;
+  }
+  .big-price {
+    font-size: 30px;
+  }
+}

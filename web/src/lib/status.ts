@@ -65,3 +65,44 @@ export function heldSeconds(
   const start = Math.max(hold.since, lockTs);
   return Math.min(Math.max(now - start, 0), HOLD_SECONDS);
 }
+
+export type DetailPhase =
+  | "open"
+  | "live"
+  | "holding"
+  | "settling"
+  | "settledYes"
+  | "deadline"
+  | "settledNo"
+  | "refundable";
+
+export function detailPhase(
+  w: Wager,
+  now: number,
+  hold?: HoldInfo,
+): DetailPhase {
+  if (w.status === STATUS.Settled)
+    return w.winner === SIDE.Yes ? "settledYes" : "settledNo";
+  if (w.status === STATUS.Refundable) return "refundable";
+  if (now < w.lockTs) return "open";
+  if (isOneSided(w)) return "refundable"; // locked with an empty side
+  if (now >= w.deadline) return "deadline";
+  if (hold && hold.attempts > 0) return "settling"; // callback requested
+  if (heldSeconds(hold, w.lockTs, now) !== undefined) return "holding";
+  return "live";
+}
+
+export const PHASE_BADGE: Record<DetailPhase, string> = {
+  open: "OPEN",
+  live: "LIVE",
+  holding: "LIVE",
+  settling: "SETTLING",
+  settledYes: "SETTLED · YES",
+  deadline: "DEADLINE PASSED",
+  settledNo: "SETTLED · NO",
+  refundable: "REFUNDABLE",
+};
+
+export function vsTargetPct(price: bigint, target: bigint): number {
+  return Number(((price - target) * 10_000n) / target) / 100;
+}

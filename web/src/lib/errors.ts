@@ -33,6 +33,7 @@ const CONTRACT_ERRORS: Record<string, string> = {
   ZeroAddress: "Address can't be empty.",
   CooldownActive:
     "The price was changed less than 30 seconds ago. Try again shortly.",
+  InvalidPrice: "Enter a price above 0.",
 };
 
 const ERC20_ERRORS: Record<string, string> = {
