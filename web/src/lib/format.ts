@@ -11,14 +11,16 @@ export function shortAddress(address: string): string {
 export function formatAmount(
   value: bigint,
   decimals: number,
-  fractionDigits = 2,
+  minFraction = 2,
+  maxFraction = 2,
 ): string {
   return Number(formatUnits(value, decimals)).toLocaleString("en-US", {
-    minimumFractionDigits: fractionDigits,
-    maximumFractionDigits: fractionDigits,
+    minimumFractionDigits: minFraction,
+    maximumFractionDigits: maxFraction,
   });
 }
 
-export const formatUsdc = (value: bigint) => formatAmount(value, USDC_DECIMALS);
-export const formatPrice = (value: bigint) =>
-  formatAmount(value, PRICE_DECIMALS);
+export const formatUsdc = (v: bigint) => formatAmount(v, USDC_DECIMALS);
+export const formatUsdcShort = (v: bigint) =>
+  formatAmount(v, USDC_DECIMALS, 0, 2);
+export const formatPrice = (v: bigint) => formatAmount(v, PRICE_DECIMALS);

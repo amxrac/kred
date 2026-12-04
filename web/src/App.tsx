@@ -1,9 +1,11 @@
 import { Navigate, Route, Routes, useParams } from "react-router";
+import { ArtDefs } from "./components/Art";
 import { Footer } from "./components/Footer";
 import { GasNotice } from "./components/GasNotice";
 import { Header } from "./components/Header";
 import { NetworkBanner, useWrongNetwork } from "./components/NetworkBanner";
 import { TabBar } from "./components/TabBar";
+import { Explore } from "./pages/Explore";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -27,13 +29,14 @@ export default function App() {
 
   return (
     <div className="app">
+      <ArtDefs />
       <Header />
       <NetworkBanner />
       <GasNotice />
 
       <main className={wrongNetwork ? "app-main is-blocked" : "app-main"}>
         <Routes>
-          <Route path="/" element={<Placeholder title="Explore" />} />
+          <Route path="/" element={<Explore />} />
           <Route path="/create" element={<Placeholder title="Create" />} />
           <Route path="/wager/:id" element={<WagerPlaceholder />} />
           <Route path="/me" element={<Placeholder title="My wagers" />} />
