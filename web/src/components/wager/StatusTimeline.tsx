@@ -56,7 +56,7 @@ export function StatusTimeline({ w, phase, now, hold }: Props) {
           <span>Reactive callback</span>
           <span className="cb-strong">
             <span className="spin sm" aria-hidden="true" />
-            Sent
+            Requested
           </span>
         </div>
         <div>
@@ -66,7 +66,11 @@ export function StatusTimeline({ w, phase, now, hold }: Props) {
           </span>
         </div>
         <div className="soft">
-          <span>Retries after {RETRY_AFTER_SECONDS}s if not delivered</span>
+          <span>
+          {hold.exhausted || hold.attempts >= MAX_ATTEMPTS
+            ? "No retries left. A new crossing restarts the hold."
+            : `Retries after ${RETRY_AFTER_SECONDS}s if not delivered`}
+          </span>
         </div>
       </div>
     );
