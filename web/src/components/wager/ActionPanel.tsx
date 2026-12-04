@@ -293,7 +293,7 @@ export function ActionPanel({ w, phase, now, player, initialSide }: Props) {
     body = (
       <>
         <Notice>
-          The deadline passed without a completed hold. <b>No wins</b> once the wager is finalized.
+          Time ran out and the price never held. <b>No wins.</b>
         </Notice>
         {joined && <Position side={mySide} stake={myStake} payout={myPayout} showPayout={!oneVOne} open={false} />}
         {mySide === SIDE.No && !claimed ? (
@@ -304,7 +304,7 @@ export function ActionPanel({ w, phase, now, player, initialSide }: Props) {
         ) : (
           <>
             <TxButton label="Finalize wager" send={kredSend("finalize")} />
-            <p className="hp-sm">Anyone can finalize. It records No as the winner so No players can claim.</p>
+            <p className="hp-sm">Finalizing records No as the winner, so players on the No side can claim. Anyone can Finalize.</p>
           </>
         )}
       </>

@@ -64,7 +64,7 @@ function toRow(w: Wager, p: PlayerData, phase: DetailPhase): Row {
 }
 
 const groupOf = (st: RowState) => (NEEDS.includes(st) ? 0 : st === "settling" ? 2 : 1);
-const GROUP_NAMES = ["NEEDS YOU", "LIVE", "SETTLING"];
+const GROUP_NAMES = ["NEEDS YOUR ACTION", "LIVE", "SETTLING"];
 
 function StatusPill({ st }: { st: RowState }) {
   const faded = st === "lost" || st === "refunded";
@@ -390,7 +390,7 @@ export function MyWagers() {
           <div className="card flat sum-card">
             <span className="lbl soft">RECORD</span>
             <span className="m sum-val">
-              {wins} W · {losses} L
+              {wins} WON · {losses} LOST
             </span>
             <span className="sum-sub">Refunds excluded</span>
           </div>

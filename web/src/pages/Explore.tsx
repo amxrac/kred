@@ -13,7 +13,7 @@ import { useMarketPrices } from "../hooks/useMarketPrices";
 import { useWagers } from "../hooks/useWagers";
 import { MODE, phaseOf, type Wager } from "../lib/status";
 
-type Item = { wager: Wager; phase: "joining" | "live" };
+type Item = { wager: Wager; phase: "open" | "live" };
 
 export function Explore() {
   const { address, isConnected } = useConnection();
@@ -57,7 +57,7 @@ export function Explore() {
   );
   const counts: Record<StatusFilter, number> = {
     all: base.length,
-    joining: base.filter((i) => i.phase === "joining").length,
+    open: base.filter((i) => i.phase === "open").length,
     live: base.filter((i) => i.phase === "live").length,
   };
   const shown = base.filter((i) => status === "all" || i.phase === status);

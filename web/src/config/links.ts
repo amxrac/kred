@@ -5,3 +5,4 @@ export const REPO_URL = "https://github.com/amxrac/kred";
 
 export const txUrl = (hash: string) => `${EXPLORER}/tx/${hash}`;
 export const addressUrl = (address: string) => `${EXPLORER}/address/${address}`;
+export const reactscanAddressUrl = (a: string) => `${REACTSCAN}/address/${a}`;

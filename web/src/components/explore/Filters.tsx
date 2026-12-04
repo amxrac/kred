@@ -59,7 +59,7 @@ export function Filters({ status, mode, counts, onStatus, onMode }: Props) {
         counts={counts}
         options={[
           ["all", "All"],
-          ["joining", "Joining"],
+          ["joining", "Open"],
           ["live", "Live"],
         ]}
       />
