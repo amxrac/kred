@@ -5,16 +5,17 @@ export const FEED_DECIMALS = 8;
 export const PRICE_DECIMALS = 18;
 
 export function shortAddress(address: string): string {
-  return `${address.slice(0, 6)}…${address.slice(-4)}`;
+  return `${address.slice(0, 5)}…${address.slice(-4)}`;
 }
 
 export function formatAmount(
   value: bigint,
   decimals: number,
-  maxFractionDigits = 2,
+  fractionDigits = 2,
 ): string {
-  return Number(formatUnits(value, decimals)).toLocaleString(undefined, {
-    maximumFractionDigits: maxFractionDigits,
+  return Number(formatUnits(value, decimals)).toLocaleString("en-US", {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
   });
 }
 

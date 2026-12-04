@@ -1,13 +1,23 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { BaseError, UserRejectedRequestError, type Hash } from "viem";
+import {
+  BaseError,
+  UserRejectedRequestError,
+  type Hash,
+  type TransactionReceipt,
+} from "viem";
 import { waitForTransactionReceipt } from "wagmi/actions";
 import { errorMessage } from "../lib/errors";
 import { config } from "../wagmi";
 
 const RECEIPT_TIMEOUT_MS = 120_000;
+
 export type TxStatus =
   "idle" | "wallet" | "pending" | "confirmed" | "failed" | "rejected";
+
+export type TxResult =
+  | { ok: true; hash: Hash; receipt: TransactionReceipt }
+  | { ok: false; hash?: Hash; message: string; rejected: boolean };
 
 export function useTx() {
   const queryClient = useQueryClient();
@@ -15,12 +25,13 @@ export function useTx() {
   const [hash, setHash] = useState<Hash>();
   const [error, setError] = useState<string>();
 
-  async function run(send: () => Promise<Hash>) {
+  async function run(send: () => Promise<Hash>): Promise<TxResult> {
     setStatus("wallet");
     setHash(undefined);
     setError(undefined);
+    let txHash: Hash | undefined;
     try {
-      const txHash = await send();
+      txHash = await send();
       setHash(txHash);
       setStatus("pending");
 
@@ -32,18 +43,20 @@ export function useTx() {
 
       if (receipt.status === "success") {
         setStatus("confirmed");
-        return receipt;
+        return { ok: true, hash: txHash, receipt };
       }
+      const message = "The transaction reverted on-chain.";
       setStatus("failed");
-      setError("The transaction reverted on-chain.");
-      return undefined;
+      setError(message);
+      return { ok: false, hash: txHash, message, rejected: false };
     } catch (e) {
       const rejected =
         e instanceof BaseError &&
         !!e.walk((x) => x instanceof UserRejectedRequestError);
+      const message = errorMessage(e);
       setStatus(rejected ? "rejected" : "failed");
-      setError(errorMessage(e));
-      return undefined;
+      setError(message);
+      return { ok: false, hash: txHash, message, rejected };
     }
   }
 

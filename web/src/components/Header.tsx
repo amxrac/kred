@@ -1,125 +1,66 @@
 import { NavLink } from "react-router";
-import { parseUnits } from "viem";
-import {
-  useConnect,
-  useConnection,
-  useConnectors,
-  useDisconnect,
-  useReadContract,
-} from "wagmi";
-import { baseSepolia } from "wagmi/chains";
-import { simulateContract, writeContract } from "wagmi/actions";
-import { addresses } from "../config/addresses";
-import { ETH_FAUCET, txUrl } from "../config/links";
-import { mockTokenAbi } from "../generated";
-import { useTx } from "../hooks/useTx";
-import { errorMessage } from "../lib/errors";
-import { formatUsdc, shortAddress, USDC_DECIMALS } from "../lib/format";
-import { config } from "../wagmi";
-
-const MINT_AMOUNT = parseUnits("1000", USDC_DECIMALS);
+import { useConnection } from "wagmi";
+import { useMintUsdc } from "../hooks/useMintUsdc";
+import { useTheme } from "../hooks/useTheme";
+import { WalletButton } from "./WalletButton";
 
 export function Header() {
-  const { address, isConnected } = useConnection();
-  const connectors = useConnectors();
-  const connect = useConnect();
-  const disconnect = useDisconnect();
-  const mint = useTx();
+  const { isConnected } = useConnection();
+  const { theme, toggle } = useTheme();
+  const mint = useMintUsdc();
 
-  const named = connectors.filter((c) => c.id !== "injected");
-  const shownConnectors = named.length > 0 ? named : connectors;
-
-  const balance = useReadContract({
-    address: addresses.usdc,
-    abi: mockTokenAbi,
-    functionName: "balanceOf",
-    args: address ? [address] : undefined,
-    chainId: baseSepolia.id,
-    query: { enabled: !!address },
-  });
-
-  function mintUsdc() {
-    if (!address) return;
-    mint.run(async () => {
-      const { request } = await simulateContract(config, {
-        address: addresses.usdc,
-        abi: mockTokenAbi,
-        functionName: "mint",
-        args: [address, MINT_AMOUNT],
-        chainId: baseSepolia.id,
-      });
-      return writeContract(config, request);
-    });
-  }
+  const mintLabel =
+    mint.status === "wallet"
+      ? "Confirm in wallet…"
+      : mint.status === "pending"
+        ? "Minting…"
+        : "Mint test USDC";
 
   return (
-    <header className="app-header">
-      <NavLink to="/" className="logo">
-        Kred
-      </NavLink>
-
-      <nav className="app-nav">
-        <NavLink to="/" end>
-          Explore
+    <header className="hdr">
+      <div className="hdr-left">
+        <NavLink to="/" className="logo">
+          <span className="logo-shadow" aria-hidden="true">
+            kred
+          </span>
+          <span className="logo-text">kred</span>
         </NavLink>
-        <NavLink to="/me">My wagers</NavLink>
-        <NavLink to="/create">Create</NavLink>
-      </nav>
-
-      <div className="wallet">
-        {!isConnected && (
-          <>
-            {shownConnectors.map((connector) => (
-              <button
-                key={connector.uid}
-                disabled={connect.isPending}
-                onClick={() => connect.mutate({ connector })}
-              >
-                {connector.name === "Injected"
-                  ? "Connect wallet"
-                  : `Connect ${connector.name}`}
-              </button>
-            ))}
-            {connect.error && (
-              <span className="error">{errorMessage(connect.error)}</span>
-            )}
-          </>
-        )}
-
-        {isConnected && address && (
-          <>
-            <span className="balance">
-              {balance.data !== undefined
-                ? `${formatUsdc(balance.data)} USDC`
-                : "… USDC"}
-            </span>
-
-            <button disabled={mint.isBusy} onClick={mintUsdc}>
-              {mint.status === "wallet"
-                ? "Confirm in wallet…"
-                : mint.status === "pending"
-                  ? "Minting…"
-                  : "Mint 1,000 USDC"}
-            </button>
-
-            <a href={ETH_FAUCET} target="_blank" rel="noreferrer">
-              Get test ETH (for gas)
-            </a>
-
-            <span className="address" title={address}>
-              {shortAddress(address)}
-            </span>
-            <button onClick={() => disconnect.mutate()}>Disconnect</button>
-          </>
-        )}
+        <nav className="nav dn" aria-label="Main">
+          <NavLink to="/" end className="nv">
+            Explore
+          </NavLink>
+          <NavLink to="/me" className="nv">
+            My wagers
+          </NavLink>
+          <NavLink to="/create" className="nv">
+            Create
+          </NavLink>
+        </nav>
       </div>
 
-      {mint.hash && (
-        <a href={txUrl(mint.hash)} target="_blank" rel="noreferrer">
-          {mint.status === "confirmed" ? "Minted. View" : "View"} on BaseScan
-        </a>
-      )}
-      {mint.error && <span className="error">{mint.error}</span>}
+      <div className="hdr-right">
+        <button
+          className="ic"
+          onClick={toggle}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        >
+          <i
+            className={`ti ti-${theme === "dark" ? "sun" : "moon"}`}
+            aria-hidden="true"
+          />
+        </button>
+        {isConnected && (
+          <button
+            className="b g sm dn"
+            disabled={mint.isBusy}
+            onClick={mint.mint}
+          >
+            <i className="ti ti-coin" aria-hidden="true" />
+            {mintLabel}
+          </button>
+        )}
+        <WalletButton />
+      </div>
     </header>
   );
 }

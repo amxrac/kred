@@ -1,0 +1,22 @@
+import { REPO_URL } from "../config/links";
+
+export function Footer() {
+  return (
+    <footer className="ft">
+      <p>
+        <b>Testnet only.</b> Stakes use test USDC with no real value.
+        Settlement runs on Reactive Network callbacks.
+      </p>
+      <a
+        className="src"
+        href={REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i className="ti ti-brand-github" aria-hidden="true" />
+        <span>View source</span>
+        <span className="sr-only"> (opens GitHub in a new tab)</span>
+      </a>
+    </footer>
+  );
+}

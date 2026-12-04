@@ -1,15 +1,25 @@
 import { Navigate, Route, Routes, useParams } from "react-router";
+import { Footer } from "./components/Footer";
+import { GasNotice } from "./components/GasNotice";
 import { Header } from "./components/Header";
 import { NetworkBanner, useWrongNetwork } from "./components/NetworkBanner";
-import { REPO_URL } from "./config/links";
+import { TabBar } from "./components/TabBar";
 
 function Placeholder({ title }: { title: string }) {
-  return <h1>{title}</h1>;
+  return (
+    <div className="wrap">
+      <h1>{title}</h1>
+    </div>
+  );
 }
 
 function WagerPlaceholder() {
   const { id } = useParams();
-  return <h1>Wager {id}</h1>;
+  return (
+    <div className="wrap">
+      <h1>Wager {id}</h1>
+    </div>
+  );
 }
 
 export default function App() {
@@ -19,6 +29,7 @@ export default function App() {
     <div className="app">
       <Header />
       <NetworkBanner />
+      <GasNotice />
 
       <main className={wrongNetwork ? "app-main is-blocked" : "app-main"}>
         <Routes>
@@ -30,26 +41,8 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="app-footer">
-        <span>
-          Testnet only. Test USDC has no value. Settlement runs on Reactive
-          Network callbacks.
-        </span>
-        <a
-          className="source-link"
-          href={REPO_URL}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <img
-            src="/GitHub_Invertocat_Black.svg"
-            alt=""
-            width={16}
-            height={16}
-          />
-          View source
-        </a>
-      </footer>
+      <Footer />
+      <TabBar />
     </div>
   );
 }

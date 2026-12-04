@@ -13,19 +13,22 @@ export function NetworkBanner() {
   if (!wrongNetwork) return null;
 
   return (
-    <div className="network-banner" role="alert">
-      <span>Kred runs on Base Sepolia. Switch networks to continue.</span>
+    <div className="banner" role="alert">
+      <i className="ti ti-alert-circle" aria-hidden="true" />
+      <span>kred runs on Base Sepolia. Switch networks to continue.</span>
       <button
+        className="b sm"
         disabled={switchChain.isPending}
         onClick={() => switchChain.mutate({ chainId: baseSepolia.id })}
       >
         {switchChain.isPending ? "Switching…" : "Switch to Base Sepolia"}
       </button>
-      <span className="muted">
-        If nothing happens, switch in your wallet. In MetaMask: Settings → Networks → Show test networks → Select Base Sepolia.
+      <span className="hint">
+        If nothing happens, switch in your wallet. In MetaMask: Settings →
+        Networks → Show test networks → Select Base Sepolia.
       </span>
       {switchChain.error && (
-        <span className="error">{switchChain.error.message}</span>
+        <span className="hint">{switchChain.error.message}</span>
       )}
     </div>
   );

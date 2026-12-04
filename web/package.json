@@ -9,6 +9,7 @@
     "wagmi": "wagmi generate"
   },
   "dependencies": {
+    "@tabler/icons-webfont": "^3.55.0",
     "@tanstack/react-query": "latest",
     "react": "latest",
     "react-dom": "latest",
