@@ -5,7 +5,6 @@
 Built for the **Reactive Omni Buildathon**, track **Set It and Forget It**: personal automations anyone can build, no contract experience needed.
 
 - Live app: [Kred](https://kred-13e.pages.dev/)
-- Demo video: !todo
 
 > Testnet only. Base Sepolia + Reactive Lasna. Stakes use test USDC with no real value.
 
