@@ -47,13 +47,13 @@ for the next Cron10 tick (≈4 s here), and callback delivery ≈1–2 s.
 ### Feed market (wager 3)
 | Step | Chain | Hash |
 |---|---|---|
-| createWager | Base | `0x45ff9cfb1151a3e82318f86be702aefcf727825ee278277758e240a543438304` |
-| join | Base | `0x45866044f6233cf7dc11d12eb265ae46a564cfe1e51d178facd62f546177cc02` |
-| Origin `setPrice` (block 66763071) | Base | `0x168abf25c844be1b2d367c97d907b30d6e4e501dd66f5903942abae9835e465a` |
-| `Crossed` (block 9829703) | Lasna | `0x24a3f61ceca2f968b61da5df25ded0f84f470bd7e0f8ef384641d82ee022c771` |
-| `Fired`, attempt 1 (block 9829761) | Lasna | `0xfb77ff66b13ef313ef90bb652225a1d39291ab90f4eff6c9bdeba10bbfbb53c6` |
-| `Settled` callback (block 66763395) | Base | `0x1232ff59693b7f41b7dc710de881957835d5c59738afd6804fb53501f71beadd` |
-| `Dropped`, reason 1 = finished (block 9829762) | Lasna | `0x885ebfae9dcb03fd24a74d455d53e07388b0acb2e30bb659466484ac110dc15d` |
+| `createWager` | Base Sepolia | `0x45ff9cfb1151a3e82318f86be702aefcf727825ee278277758e240a543438304` |
+| `join` (opposite side)| Base Sepolia | `0x45866044f6233cf7dc11d12eb265ae46a564cfe1e51d178facd62f546177cc02` |
+| **Origin event:** `MockFeed.setPrice` → `AnswerUpdated` (block 66763071) | Base Sepolia | `0x168abf25c844be1b2d367c97d907b30d6e4e501dd66f5903942abae9835e465a` |
+| `Crossed`: KredReactive saw the price past the target (block 9829703) | Reactive Lasna | `0x24a3f61ceca2f968b61da5df25ded0f84f470bd7e0f8ef384641d82ee022c771` |
+| `Fired`: 60s hold complete, callback requested, attempt 1 (block 9829761) | Reactive Lasna | `0xfb77ff66b13ef313ef90bb652225a1d39291ab90f4eff6c9bdeba10bbfbb53c6` |
+| **Callback:** `Kred.settleYes` → `Settled` (block 66763395) | Base Sepolia | `0x1232ff59693b7f41b7dc710de881957835d5c59738afd6804fb53501f71beadd` |
+| `Dropped`: wager removed from watch (reason 1 = finished) (block 9829762) | Reactive Lasna | `0x885ebfae9dcb03fd24a74d455d53e07388b0acb2e30bb659466484ac110dc15d` |
 
 ### Pool market (wager 4)
 | Step | Chain | Hash |
