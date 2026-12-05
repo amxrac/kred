@@ -48,7 +48,7 @@ flowchart LR
 
 ### Why Reactive
 
-Without Reactive, an off-chain keeper has to watch prices and send the settlement transaction, and everyone has to trust it to run. With Reactive, the watching, the hold timer, and the settlement trigger all happen on-chain. Nobody runs a server, and nobody can forget to settle.
+Without Reactive, an off-chain keeper has to watch prices and send the settlement transaction, and everyone has to trust it to run. With Reactive, the watching, the hold timer, and the settlement trigger all happen on-chain. NNo off-chain keeper or server is required. Reactive automatically settles the Yes outcome when the price condition is met. Otherwise, anyone can finalize the wager after the deadline.
 
 ---
 
